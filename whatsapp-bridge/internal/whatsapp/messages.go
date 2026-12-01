@@ -164,6 +164,9 @@ func (c *Client) SendMessage(messageStore *database.MessageStore, recipient stri
 		case "txt":
 			mediaType = whatsmeow.MediaDocument
 			mimeType = "text/plain"
+		case "html", "htm":
+			mediaType = whatsmeow.MediaDocument
+			mimeType = "text/html"
 
 		// Fallback for any other file type
 		default:
@@ -232,6 +235,7 @@ func (c *Client) SendMessage(messageStore *database.MessageStore, recipient stri
 		case whatsmeow.MediaDocument:
 			msg.DocumentMessage = &waE2E.DocumentMessage{
 				Title:         proto.String(mediaPath[strings.LastIndex(mediaPath, "/")+1:]),
+				FileName:      proto.String(mediaPath[strings.LastIndex(mediaPath, "/")+1:]),
 				Caption:       proto.String(message),
 				Mimetype:      proto.String(mimeType),
 				URL:           &resp.URL,
